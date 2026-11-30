@@ -17,4 +17,5 @@ for a, b, c in hypot_table(30):
     total += c
     print(f"{a:>3} {b:>3} {c:>3}  perimeter={a + b + c}")
 print("triples:", len(hypot_table(30)), "sum of c:", total)
+print(__doc__)
 print("pi ~", round(math.pi, 6), "e ~", f"{math.e:.4f}", "gcd:", math.gcd(84, 36))

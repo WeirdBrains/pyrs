@@ -33,6 +33,14 @@ pub fn transpile(src: &str, file_name: &str) -> Res<String> {
     let mut g = Gen { src, n: 0 };
     let mut sc = Scope::module();
     let mut body = String::new();
+    if let Some(doc) = docstring(&module.body) {
+        writeln!(
+            body,
+            "(rt::store_global(vm, g, \"__doc__\", rt::str(vm, {})))?;",
+            lit(doc)
+        )
+        .unwrap();
+    }
     let mut anns = vec![];
     collect_annotations(&module.body, &mut anns);
     if !anns.is_empty() {
