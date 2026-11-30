@@ -1,0 +1,12 @@
+[package]
+name = "pyrs-rt"
+description = "Stable runtime layer for pyrs-generated Rust, built on RustPython's VM"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rustpython.workspace = true
+rustpython-vm.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "pyrs"
+description = "Compile Python 3 programs to native binaries via Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+pyrs-transpile = { path = "../pyrs-transpile" }

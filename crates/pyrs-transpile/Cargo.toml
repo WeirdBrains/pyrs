@@ -1,0 +1,13 @@
+[package]
+name = "pyrs-transpile"
+description = "Python 3 source to Rust source transpiler targeting pyrs-rt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ruff_python_parser.workspace = true
+ruff_python_ast.workspace = true
+ruff_text_size.workspace = true

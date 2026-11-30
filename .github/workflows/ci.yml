@@ -1,0 +1,46 @@
+# Format, lints and the CPython differential test (tests/samples) on Linux and
+# Apple Silicon macOS. The samples are compiled with pyrs (release profile, a
+# shared target dir under target/ so rust-cache keeps the RustPython build).
+name: CI
+
+on:
+  push:
+    branches: [main, "dev/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    env:
+      PYRS_TARGET_DIR: ${{ github.workspace }}/target/pyrs-samples
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked -- --nocapture
+
+  macos:
+    runs-on: macos-15
+    env:
+      PYRS_TARGET_DIR: ${{ github.workspace }}/target/pyrs-samples
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --locked -- --nocapture

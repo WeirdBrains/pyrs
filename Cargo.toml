@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["crates/pyrs-rt", "crates/pyrs-transpile", "crates/pyrs"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/WeirdBrains/pyrs"
+rust-version = "1.100.0"
+
+[workspace.dependencies]
+rustpython = { git = "https://github.com/WeirdBrains/RustPython", branch = "main", default-features = false, features = ["freeze-stdlib", "threading", "stdio", "importlib", "host_env"] }
+rustpython-vm = { git = "https://github.com/WeirdBrains/RustPython", branch = "main", default-features = false, features = ["compiler", "gc", "freeze-stdlib", "threading", "stdio", "importlib", "host_env"] }
+ruff_python_parser = { package = "rustpython-ruff_python_parser", version = "=0.17.5", git = "https://github.com/RustPython/ruff.git", rev = "bd0bb627bc1eb39d239a1378f97fde8b7c10fbf4" }
+ruff_python_ast = { package = "rustpython-ruff_python_ast", version = "=0.17.5", git = "https://github.com/RustPython/ruff.git", rev = "bd0bb627bc1eb39d239a1378f97fde8b7c10fbf4" }
+ruff_text_size = { package = "rustpython-ruff_text_size", version = "=0.17.5", git = "https://github.com/RustPython/ruff.git", rev = "bd0bb627bc1eb39d239a1378f97fde8b7c10fbf4" }
+
+[profile.release]
+debug = false
+
+# RustPython needs its parking_lot_core fork (fork-safety hooks); patches don't
+# propagate from dependencies, so every workspace that links pyrs-rt repeats it.
+[patch.crates-io]
+parking_lot_core = { git = "https://github.com/youknowone/parking_lot", branch = "rustpython" }
+
+[profile.dev.package.rustpython-vm]
+opt-level = 3
